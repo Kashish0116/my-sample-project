@@ -1,4 +1,4 @@
-# 🌾 Nonuka Babu — Premium Millet E-Commerce
+# 🌾 Sample — Premium Millet E-Commerce
 
 A fully custom, hyper-branded D2C e-commerce store for selling traditional Indian millets. Built with Next.js 15, Prisma + Neon PostgreSQL, Razorpay, and NextAuth.
 
