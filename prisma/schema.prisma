@@ -1,0 +1,175 @@
+// ============================================
+// Nonuka Babu - Database Schema (SQLite for dev)
+// ============================================
+// For production: switch provider to "postgresql"
+// and add @db.Text annotations back on Text fields
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ---- Auth Models (NextAuth Adapter) ----
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          String    @default("customer")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  orders   Order[]
+  posts    BlogPost[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---- E-Commerce Models ----
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  shortDesc   String?
+  category    String?
+  image       String?
+  images      String?  // JSON array of additional image URLs
+  featured    Boolean  @default(false)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  variants       ProductVariant[]
+  orderItems     OrderItem[]
+  nutritionInfo  NutritionInfo?
+}
+
+model ProductVariant {
+  id        String   @id @default(cuid())
+  productId String
+  name      String
+  weight    String?
+  price     Int
+  compareAt Int?
+  stock     Int      @default(0)
+  sku       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model NutritionInfo {
+  id          String  @id @default(cuid())
+  productId   String  @unique
+  servingSize String?
+  calories    Int?
+  protein     String?
+  fiber       String?
+  iron        String?
+  calcium     String?
+  carbs       String?
+  fat         String?
+  other       String? // JSON for any extra nutrition fields
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id                String   @id @default(cuid())
+  orderNumber       String   @unique
+  userId            String?
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  shippingAddress   String   // JSON object
+  paymentMethod     String
+  paymentStatus     String   @default("PENDING")
+  orderStatus       String   @default("PENDING")
+  subtotal          Int
+  shippingCost      Int      @default(0)
+  total             Int
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  items OrderItem[]
+  user  User?       @relation(fields: [userId], references: [id])
+}
+
+model OrderItem {
+  id          String @id @default(cuid())
+  orderId     String
+  productId   String
+  variantId   String
+  productName String
+  variantName String
+  quantity    Int
+  price       Int
+  total       Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  content    String
+  excerpt    String?
+  coverImage String?
+  category   String?
+  published  Boolean  @default(false)
+  authorId   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  author User? @relation(fields: [authorId], references: [id])
+}

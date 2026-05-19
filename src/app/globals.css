@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: #FFF8F0;
+    --olive: #5A6B46;
+    --olive-dark: #3C422E;
+    --terracotta: #C1663C;
+    --terracotta-light: #D68C5A;
+    --beige: #F0E6D8;
+    --beige-dark: #E8D6C8;
+    --brown-warm: #8B7355;
+    --sage: #A3B18A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-olive-dark font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-terracotta text-white px-6 py-3 rounded-full font-semibold
+           hover:bg-terracotta-light transition-all duration-300 
+           active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-olive-dark text-cream px-6 py-3 rounded-full font-semibold
+           hover:bg-olive transition-all duration-300 
+           active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-olive-dark text-olive-dark px-6 py-3 rounded-full font-semibold
+           hover:bg-olive-dark hover:text-cream transition-all duration-300 
+           active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply text-olive-dark px-4 py-2 rounded-full font-medium
+           hover:bg-beige transition-all duration-300;
+  }
+
+  .product-card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm 
+           hover:shadow-md transition-all duration-300 
+           hover:-translate-y-1;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl text-olive-dark font-semibold;
+  }
+
+  .section-subheading {
+    @apply text-brown-warm text-lg md:text-xl max-w-2xl mx-auto;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-beige-dark bg-white
+           focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent
+           placeholder:text-brown-warm/50 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-olive-dark mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-olive/10 text-olive-dark;
+  }
+
+  .badge-orange {
+    @apply badge bg-terracotta/10 text-terracotta;
+  }
+}
+
+/* Rich text content styling (for blog posts, product descriptions) */
+.rich-text h2 {
+  @apply font-display text-2xl md:text-3xl text-olive-dark mt-10 mb-4;
+}
+
+.rich-text h3 {
+  @apply font-display text-xl md:text-2xl text-olive-dark mt-8 mb-3;
+}
+
+.rich-text p {
+  @apply text-brown-warm leading-relaxed mb-4;
+}
+
+.rich-text ul {
+  @apply list-disc pl-6 mb-4 space-y-2;
+}
+
+.rich-text ol {
+  @apply list-decimal pl-6 mb-4 space-y-2;
+}
+
+.rich-text li {
+  @apply text-brown-warm leading-relaxed;
+}
+
+.rich-text strong {
+  @apply text-olive-dark font-semibold;
+}
+
+.rich-text blockquote {
+  @apply border-l-4 border-terracotta pl-4 italic text-brown-warm my-6;
+}
+
+.rich-text img {
+  @apply rounded-2xl my-8 w-full;
+}
+
+/* Toast styling */
+.toast-success {
+  @apply bg-olive-dark text-cream rounded-xl;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white rounded-xl;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-beige-dark rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brown-warm;
+}
